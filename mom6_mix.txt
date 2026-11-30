@@ -1,0 +1,59 @@
+
+=== MOM6
+   functions with math calls: 183; SPLIT: 11; MIXED (__libm_* + std): 12; SVML+STD: 0
+   call sites by class: std 1805, libimf 99, bwr 0, svml 0, svml_br 0, intpow 137
+   [SPLIT+MIXED] idealized_hurricane_mp_idealized_hurricane_wind_profile_  (build_fv3_datm.s2s.oneapi/MOM6-interface/CMakeFiles/mom6_obj.dir/MOM6/src/user/Idealized_Hurricane.F90.o)
+       split cos (double): __libm_sse2_sincos, cos
+       split sin (double): __libm_sse2_sincos, sin
+       libimf  : __libm_sse2_sincos
+       std     : atan2, cos, exp, pow, sin
+   [SPLIT+MIXED] kelvin_initialization_mp_kelvin_set_obc_data_  (build_fv3_datm.s2s.oneapi/MOM6-interface/CMakeFiles/mom6_obj.dir/MOM6/src/user/Kelvin_initialization.F90.o)
+       split cos (double): __libm_sse2_sincos, cos
+       split sin (double): __libm_sse2_sincos, sin
+       libimf  : __libm_sse2_sincos
+       std     : cos, exp, sin
+   [SPLIT+MIXED] mom_grid_initialize_mp_int_dj_dy_  (build_fv3_datm.s2s.oneapi/MOM6-interface/CMakeFiles/mom6_obj.dir/MOM6/src/initialization/MOM_grid_initialize.F90.o)
+       split sin (double): __libm_sse2_sincos, sin
+       libimf  : __libm_sse2_sincos
+       std     : log, sin
+   [SPLIT+MIXED] mom_grid_initialize_mp_set_grid_metrics_mercator_  (build_fv3_datm.s2s.oneapi/MOM6-interface/CMakeFiles/mom6_obj.dir/MOM6/src/initialization/MOM_grid_initialize.F90.o)
+       split cos (double): __libm_sse2_sincos, cos
+       split sin (double): __libm_sse2_sincos, sin
+       libimf  : __libm_sse2_sincos
+       std     : cos, log, sin
+   [SPLIT+MIXED] mom_internal_tides_mp_teleport_  (build_fv3_datm.s2s.oneapi/MOM6-interface/CMakeFiles/mom6_obj.dir/MOM6/src/parameterizations/lateral/MOM_internal_tides.F90.o)
+       split sin (double): __libm_sse2_sincos, sin
+       libimf  : __libm_sse2_sincos
+       std     : sin
+   [SPLIT+MIXED] mom_shared_initialization_mp_initialize_grid_rotation_angle_  (build_fv3_datm.s2s.oneapi/MOM6-interface/CMakeFiles/mom6_obj.dir/MOM6/src/initialization/MOM_shared_initialization.F90.o)
+       split cos (double): __libm_sse2_sincos, cos
+       split sin (double): __libm_sse2_sincos, sin
+       libimf  : __libm_sse2_sincos
+       std     : atan2, cos, sin
+   [SPLIT+MIXED] mom_spherical_harmonics_mp_spherical_harmonics_init_  (build_fv3_datm.s2s.oneapi/MOM6-interface/CMakeFiles/mom6_obj.dir/MOM6/src/parameterizations/lateral/MOM_spherical_harmonics.F90.o)
+       split cos (double): __libm_sse2_sincos, cos
+       split sin (double): __libm_sse2_sincos, sin
+       libimf  : __libm_sse2_sincos
+       std     : cos, sin
+       intpow  : __powidf2
+   [SPLIT+MIXED] mom_tidal_forcing_mp_nodal_fu_  (build_fv3_datm.s2s.oneapi/MOM6-interface/CMakeFiles/mom6_obj.dir/MOM6/src/parameterizations/lateral/MOM_tidal_forcing.F90.o)
+       split cos (double): __libm_sse2_sincos, cos
+       libimf  : __libm_sse2_sincos
+       std     : cos
+   [SPLIT+MIXED] mom_tidal_forcing_mp_tidal_forcing_init_  (build_fv3_datm.s2s.oneapi/MOM6-interface/CMakeFiles/mom6_obj.dir/MOM6/src/parameterizations/lateral/MOM_tidal_forcing.F90.o)
+       split cos (double): __libm_sse2_sincos, cos
+       split sin (double): __libm_sse2_sincos, sin
+       libimf  : __libm_sse2_sincos
+       std     : cos, sin
+   [SPLIT+MIXED] rossby_front_2d_initialization_mp_rossby_front_initialize_velocity_  (build_fv3_datm.s2s.oneapi/MOM6-interface/CMakeFiles/mom6_obj.dir/MOM6/src/user/Rossby_front_2d_initialization.F90.o)
+       split cos (double): __libm_sse2_sincos, cos
+       split sin (double): __libm_sse2_sincos, sin
+       libimf  : __libm_sse2_sincos
+       std     : cos, sin
+   [SPLIT+MIXED] shelfwave_initialization_mp_shelfwave_set_obc_data_  (build_fv3_datm.s2s.oneapi/MOM6-interface/CMakeFiles/mom6_obj.dir/MOM6/src/user/shelfwave_initialization.F90.o)
+       split cos (double): __libm_sse2_sincos, cos
+       libimf  : __libm_sse2_sincos
+       std     : cos, exp
+   [MIXED] cvmix_kpp_mp_cvmix_kpp_compute_stokesxi_  (build_fv3_datm.s2s.oneapi/MOM6-interface/CMakeFiles/mom6_obj.dir/MOM6/src/parameterizations/CVmix/cvmix_kpp.F90.o)
+       libimf  : __libm_sse2_sincos
+       std     : atan2

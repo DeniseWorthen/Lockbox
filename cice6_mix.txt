@@ -1,0 +1,110 @@
+
+=== CICE6
+   functions with math calls: 76; SPLIT: 21; MIXED (__libm_* + std): 24; SVML+STD: 0
+   call sites by class: std 463, libimf 125, bwr 0, svml 0, svml_br 0, intpow 0
+   [SPLIT+MIXED] ice_dyn_eap_mp_init_eap_  (build_fv3_datm.s2s.oneapi/CICE-interface/CMakeFiles/cice.dir/CICE/cicecore/cicedyn/dynamics/ice_dyn_eap.F90.o)
+       split cos (double): __libm_sse2_sincos, cos
+       split sin (double): __libm_sse2_sincos, sin
+       libimf  : __libm_sse2_sincos
+       std     : cos, exp, sin, tan
+   [SPLIT+MIXED] ice_dyn_eap_mp_s11kr_  (build_fv3_datm.s2s.oneapi/CICE-interface/CMakeFiles/cice.dir/CICE/cicecore/cicedyn/dynamics/ice_dyn_eap.F90.o)
+       split cos (double): __libm_sse2_sincos, cos
+       libimf  : __libm_sse2_sincos
+       std     : cos, tan
+   [SPLIT+MIXED] ice_dyn_eap_mp_s11ks_  (build_fv3_datm.s2s.oneapi/CICE-interface/CMakeFiles/cice.dir/CICE/cicecore/cicedyn/dynamics/ice_dyn_eap.F90.o)
+       split cos (double): __libm_sse2_sincos, cos
+       libimf  : __libm_sse2_sincos
+       std     : cos, tan
+   [SPLIT+MIXED] ice_dyn_eap_mp_s12kr_  (build_fv3_datm.s2s.oneapi/CICE-interface/CMakeFiles/cice.dir/CICE/cicecore/cicedyn/dynamics/ice_dyn_eap.F90.o)
+       split cos (double): __libm_sse2_sincos, cos
+       libimf  : __libm_sse2_sincos
+       std     : cos, tan
+   [SPLIT+MIXED] ice_dyn_eap_mp_s12ks_  (build_fv3_datm.s2s.oneapi/CICE-interface/CMakeFiles/cice.dir/CICE/cicecore/cicedyn/dynamics/ice_dyn_eap.F90.o)
+       split cos (double): __libm_sse2_sincos, cos
+       libimf  : __libm_sse2_sincos
+       std     : cos, tan
+   [SPLIT+MIXED] ice_dyn_eap_mp_s22kr_  (build_fv3_datm.s2s.oneapi/CICE-interface/CMakeFiles/cice.dir/CICE/cicecore/cicedyn/dynamics/ice_dyn_eap.F90.o)
+       split cos (double): __libm_sse2_sincos, cos
+       libimf  : __libm_sse2_sincos
+       std     : cos, tan
+   [SPLIT+MIXED] ice_dyn_eap_mp_s22ks_  (build_fv3_datm.s2s.oneapi/CICE-interface/CMakeFiles/cice.dir/CICE/cicecore/cicedyn/dynamics/ice_dyn_eap.F90.o)
+       split cos (double): __libm_sse2_sincos, cos
+       libimf  : __libm_sse2_sincos
+       std     : cos, tan
+   [SPLIT+MIXED] ice_forcing_mp_compute_shortwave_  (build_fv3_datm.s2s.oneapi/CICE-interface/CMakeFiles/cice.dir/CICE/cicecore/cicedyn/general/ice_forcing.F90.o)
+       split cos (double): __libm_sse2_sincos, cos
+       split sin (double): __libm_sse2_sincos, sin
+       libimf  : __libm_sse2_sincos
+       std     : cos, sin
+   [SPLIT+MIXED] ice_forcing_mp_ocn_data_hadgem_.DIR.OMP.PARALLEL.LOOP.7.split1082  (build_fv3_datm.s2s.oneapi/CICE-interface/CMakeFiles/cice.dir/CICE/cicecore/cicedyn/general/ice_forcing.F90.o)
+       split cos (double): __libm_sse2_sincos, cos
+       split sin (double): __libm_sse2_sincos, sin
+       libimf  : __libm_sse2_sincos
+       std     : cos, sin
+   [SPLIT+MIXED] ice_forcing_mp_ocn_data_ncar_init_3d_  (build_fv3_datm.s2s.oneapi/CICE-interface/CMakeFiles/cice.dir/CICE/cicecore/cicedyn/general/ice_forcing.F90.o)
+       split cos (double): __libm_sse2_sincos, cos
+       split sin (double): __libm_sse2_sincos, sin
+       libimf  : __libm_sse2_sincos
+       std     : cos, sin
+   [SPLIT+MIXED] ice_forcing_mp_prepare_forcing_  (build_fv3_datm.s2s.oneapi/CICE-interface/CMakeFiles/cice.dir/CICE/cicecore/cicedyn/general/ice_forcing.F90.o)
+       split cos (double): __libm_sse2_sincos, cos
+       split sin (double): __libm_sse2_sincos, sin
+       libimf  : __libm_sse2_sincos
+       std     : cos, sin
+   [SPLIT+MIXED] ice_grid_mp_nelatlon_.DIR.OMP.PARALLEL.LOOP.23274.split3279  (build_fv3_datm.s2s.oneapi/CICE-interface/CMakeFiles/cice.dir/CICE/cicecore/cicedyn/infrastructure/ice_grid.F90.o)
+       split cos (double): __libm_sse2_sincos, cos
+       split sin (double): __libm_sse2_sincos, sin
+       libimf  : __libm_sse2_sincos
+       std     : asin, atan2, cos, sin
+   [SPLIT+MIXED] ice_grid_mp_tlatlon_.DIR.OMP.PARALLEL.LOOP.21415.split1420  (build_fv3_datm.s2s.oneapi/CICE-interface/CMakeFiles/cice.dir/CICE/cicecore/cicedyn/infrastructure/ice_grid.F90.o)
+       split cos (double): __libm_sse2_sincos, cos
+       split sin (double): __libm_sse2_sincos, sin
+       libimf  : __libm_sse2_sincos
+       std     : asin, atan2, cos, sin
+   [SPLIT+MIXED] ice_import_export_mp_ice_export_.DIR.OMP.PARALLEL.LOOP.210662.split10666  (build_fv3_datm.s2s.oneapi/CICE-interface/CMakeFiles/cice.dir/CICE/cicecore/drivers/nuopc/cmeps/ice_import_export.F90.o)
+       split cos (double): __libm_sse2_sincos, cos
+       split sin (double): __libm_sse2_sincos, sin
+       libimf  : __libm_sse2_sincos
+       std     : cos, sin
+   [SPLIT+MIXED] ice_import_export_mp_ice_import_.DIR.OMP.PARALLEL.LOOP.208122.split8134  (build_fv3_datm.s2s.oneapi/CICE-interface/CMakeFiles/cice.dir/CICE/cicecore/drivers/nuopc/cmeps/ice_import_export.F90.o)
+       split cos (double): __libm_sse2_sincos, cos
+       split sin (double): __libm_sse2_sincos, sin
+       libimf  : __libm_sse2_sincos
+       std     : cos, sin
+   [SPLIT+MIXED] ice_import_export_mp_ice_import_.DIR.OMP.PARALLEL.LOOP.30.split8138  (build_fv3_datm.s2s.oneapi/CICE-interface/CMakeFiles/cice.dir/CICE/cicecore/drivers/nuopc/cmeps/ice_import_export.F90.o)
+       split cos (double): __libm_sse2_sincos, cos
+       split sin (double): __libm_sse2_sincos, sin
+       libimf  : __libm_sse2_sincos
+       std     : cos, sin
+   [SPLIT+MIXED] icepack_orbital_mp_compute_coszen_  (build_fv3_datm.s2s.oneapi/CICE-interface/CMakeFiles/cice.dir/CICE/icepack/columnphysics/icepack_orbital.F90.o)
+       split cos (double): __libm_sse2_sincos, cos
+       split sin (double): __libm_sse2_sincos, sin
+       libimf  : __libm_sse2_sincos
+       std     : asin, cos, sin
+   [SPLIT+MIXED] icepack_orbital_mp_icepack_orb_params_  (build_fv3_datm.s2s.oneapi/CICE-interface/CMakeFiles/cice.dir/CICE/icepack/columnphysics/icepack_orbital.F90.o)
+       split cos (double): __libm_sse2_sincos, cos
+       split sin (double): __libm_sse2_sincos, sin
+       libimf  : __libm_sse2_sincos
+       std     : atan, cos, sin
+   [SPLIT+MIXED] shr_orb_mod_mp_shr_orb_avg_cosz_  (build_fv3_datm.s2s.oneapi/CICE-interface/CMakeFiles/cice.dir/__/CDEPS-interface/CDEPS/share/shr_orb_mod.F90.o)
+       split sin (double): __libm_sse2_sincos, sin
+       libimf  : __libm_sse2_sincos
+       std     : acos, sin, tan
+   [SPLIT+MIXED] shr_orb_mod_mp_shr_orb_cosz_  (build_fv3_datm.s2s.oneapi/CICE-interface/CMakeFiles/cice.dir/__/CDEPS-interface/CDEPS/share/shr_orb_mod.F90.o)
+       split cos (double): __libm_sse2_sincos, cos
+       libimf  : __libm_sse2_sincos
+       std     : cos
+   [SPLIT+MIXED] shr_orb_mod_mp_shr_orb_params_  (build_fv3_datm.s2s.oneapi/CICE-interface/CMakeFiles/cice.dir/__/CDEPS-interface/CDEPS/share/shr_orb_mod.F90.o)
+       split cos (double): __libm_sse2_sincos, cos
+       split sin (double): __libm_sse2_sincos, sin
+       libimf  : __libm_sse2_sincos
+       std     : atan, cos, sin
+   [MIXED] ice_dyn_eap_mp_calc_ffrac_  (build_fv3_datm.s2s.oneapi/CICE-interface/CMakeFiles/cice.dir/CICE/cicecore/cicedyn/dynamics/ice_dyn_eap.F90.o)
+       libimf  : __libm_sse2_sincos
+       std     : atan2
+   [MIXED] ice_dyn_eap_mp_stepa_  (build_fv3_datm.s2s.oneapi/CICE-interface/CMakeFiles/cice.dir/CICE/cicecore/cicedyn/dynamics/ice_dyn_eap.F90.o)
+       libimf  : __libm_sse2_sincos
+       std     : atan2
+   [MIXED] ice_grid_mp_init_grid2_.DIR.OMP.PARALLEL.LOOP.174026.split4038  (build_fv3_datm.s2s.oneapi/CICE-interface/CMakeFiles/cice.dir/CICE/cicecore/cicedyn/infrastructure/ice_grid.F90.o)
+       libimf  : __libm_sse2_sincos
+       std     : atan2
