@@ -1,0 +1,89 @@
+diff -ruN a/CDEPS-interface/CMakeLists.txt b/CDEPS-interface/CMakeLists.txt
+--- a/CDEPS-interface/CMakeLists.txt	2026-12-16 18:44:55.376450818 +0000
++++ b/CDEPS-interface/CMakeLists.txt	2026-12-16 18:45:11.019462512 +0000
+@@ -16,6 +16,8 @@
+   else()
+     set(CMAKE_Fortran_FLAGS_RELEASE "-O2 -fp-model precise")
+   endif()
++  # UFS_ISA_FLAG is set only for IntelLLVM (empty for ifort)
++  set(CMAKE_Fortran_FLAGS_RELEASE "${CMAKE_Fortran_FLAGS_RELEASE} ${UFS_ISA_FLAG}")
+   set(CMAKE_Fortran_FLAGS_DEBUG "-O0 -check all -check noarg_temp_created -check nopointer -fpe0 -ftrapuv -init=snan,arrays")
+   #Set CPP defintions for the ufs/cdeps_share target library
+   list(APPEND CDEPS_SHARE_DEFS "CPRINTEL")
+diff -ruN a/CICE-interface/CMakeLists.txt b/CICE-interface/CMakeLists.txt
+--- a/CICE-interface/CMakeLists.txt	2026-12-16 18:44:55.365450809 +0000
++++ b/CICE-interface/CMakeLists.txt	2026-12-16 18:45:11.019462512 +0000
+@@ -22,6 +22,7 @@
+   set(CMAKE_Fortran_FLAGS "${CMAKE_Fortran_FLAGS} -g -traceback")
+   set(CMAKE_Fortran_FLAGS "${CMAKE_Fortran_FLAGS} -FR -convert big_endian -assume byterecl -ftz -align array64byte")
+   set(CMAKE_Fortran_FLAGS_RELEASE "-O2 -fp-model precise")
++  set(CMAKE_Fortran_FLAGS_RELEASE "${CMAKE_Fortran_FLAGS_RELEASE} ${UFS_ISA_FLAG}")
+   set(CMAKE_Fortran_FLAGS_DEBUG "-O0 -check all -fpe0 -check noarg_temp_created -ftrapuv -init=snan,arrays")
+   set(CMAKE_Fortran_LINK_FLAGS "")
+ else()
+@@ -50,6 +51,7 @@
+   else()
+     set( CMAKE_C_FLAGS_RELEASE "-O2 -fp-model precise")
+   endif()
++  set( CMAKE_C_FLAGS_RELEASE "${CMAKE_C_FLAGS_RELEASE} ${UFS_ISA_FLAG}")
+   set( CMAKE_C_FLAGS_DEBUG "-O0")
+   set( CMAKE_C_LINK_FLAGS "")
+ elseif(CMAKE_C_COMPILER_ID MATCHES "Clang")
+diff -ruN a/cmake/IntelLLVM.cmake b/cmake/IntelLLVM.cmake
+--- a/cmake/IntelLLVM.cmake	2026-12-16 18:44:55.354450801 +0000
++++ b/cmake/IntelLLVM.cmake	2026-12-16 18:45:11.019462512 +0000
+@@ -17,6 +17,10 @@
+     set(CMAKE_Fortran_FLAGS "${CMAKE_Fortran_FLAGS} -real-size 64")
+ endif()
+ 
++# Instruction-set flag chosen below (Release only). Components that set their own
++# Release flags (MOM6, CICE, CMEPS, CDEPS, UPP) append it, so all are built alike.
++set(UFS_ISA_FLAG "")
++
+ if(DEBUG)
+     add_definitions(-DDEBUG)
+     set(CMAKE_Fortran_FLAGS_DEBUG "${CMAKE_Fortran_FLAGS_DEBUG} -O0 -check all -check noarg_temp_created -check nopointer -warn -warn noerrors -fstack-protector-all -fpe0 -debug minimal -ftrapuv -init=snan,arrays")
+@@ -31,16 +35,20 @@
+       set(CMAKE_C_FLAGS_RELEASE       "-O2 -debug minimal")
+     endif()
+     if(AVX2)
++        set(UFS_ISA_FLAG "-march=core-avx2")
+         set(CMAKE_Fortran_FLAGS_RELEASE "${CMAKE_Fortran_FLAGS_RELEASE} -march=core-avx2")
+         set(CMAKE_C_FLAGS_RELEASE "${CMAKE_C_FLAGS_RELEASE} -march=core-avx2")
+     elseif(XHOST)
++        set(UFS_ISA_FLAG "-xHost")
+         set(CMAKE_Fortran_FLAGS_RELEASE "${CMAKE_Fortran_FLAGS_RELEASE} -xHost")
+         set(CMAKE_C_FLAGS_RELEASE "${CMAKE_C_FLAGS_RELEASE} -xHost")
+     elseif(SIMDMULTIARCH)
++        set(UFS_ISA_FLAG "-axSSE4.2,CORE-AVX2")
+         set(CMAKE_Fortran_FLAGS_RELEASE "${CMAKE_Fortran_FLAGS_RELEASE} -axSSE4.2,CORE-AVX2")
+         set(CMAKE_C_FLAGS_RELEASE "${CMAKE_C_FLAGS_RELEASE} -axSSE4.2,CORE-AVX2")
+         set(CMAKE_Fortran_FLAGS "${CMAKE_Fortran_FLAGS} -mcmodel=medium")
+     elseif(AVX)
++        set(UFS_ISA_FLAG "-march=core-avx-i")
+         set(CMAKE_Fortran_FLAGS_RELEASE "${CMAKE_Fortran_FLAGS_RELEASE} -march=core-avx-i")
+         set(CMAKE_C_FLAGS_RELEASE "${CMAKE_C_FLAGS_RELEASE} -march=core-avx-i")
+     endif()
+diff -ruN a/CMEPS-interface/CMakeLists.txt b/CMEPS-interface/CMakeLists.txt
+--- a/CMEPS-interface/CMakeLists.txt	2026-12-16 18:44:55.370450813 +0000
++++ b/CMEPS-interface/CMakeLists.txt	2026-12-16 18:45:11.019462512 +0000
+@@ -20,6 +20,8 @@
+   else()
+     set(CMAKE_Fortran_FLAGS_RELEASE "-O2 -fp-model precise")
+   endif()
++  # UFS_ISA_FLAG is set only for IntelLLVM (empty for ifort)
++  set(CMAKE_Fortran_FLAGS_RELEASE "${CMAKE_Fortran_FLAGS_RELEASE} ${UFS_ISA_FLAG}")
+   set(CMAKE_Fortran_FLAGS_DEBUG "-O0 -check all -check noarg_temp_created -check nopointer -fpe0 -ftrapuv -init=snan,arrays")
+   set(CMAKE_Fortran_LINK_FLAGS "")
+   #Set CPP defintions for the ufs/cdeps_share source component of the cmeps target library
+diff -ruN a/MOM6-interface/CMakeLists.txt b/MOM6-interface/CMakeLists.txt
+--- a/MOM6-interface/CMakeLists.txt	2026-12-16 18:44:55.360450805 +0000
++++ b/MOM6-interface/CMakeLists.txt	2026-12-16 18:45:11.019462512 +0000
+@@ -28,6 +28,7 @@
+   else()
+     set(CMAKE_Fortran_FLAGS_RELEASE "-O2 -debug minimal -fp-model precise")
+   endif()
++  set(CMAKE_Fortran_FLAGS_RELEASE "${CMAKE_Fortran_FLAGS_RELEASE} ${UFS_ISA_FLAG}")
+   set(CMAKE_Fortran_FLAGS_DEBUG "-O0 -check all -check noarg_temp_created -check nopointer -fpe0 -ftrapuv -init=snan,arrays")
+   set(CMAKE_Fortran_LINK_FLAGS "")
+   list(APPEND CDEPS_SHARE_DEFS "CPRINTEL")

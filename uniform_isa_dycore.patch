@@ -1,0 +1,16 @@
+diff --git a/cmake/compiler_flags_IntelLLVM_Fortran.cmake b/cmake/compiler_flags_IntelLLVM_Fortran.cmake
+index 6d6dde5..fedbaf0 100644
+--- a/cmake/compiler_flags_IntelLLVM_Fortran.cmake
++++ b/cmake/compiler_flags_IntelLLVM_Fortran.cmake
+@@ -19,7 +19,10 @@ set(CMAKE_Fortran_FLAGS_DEBUG "-O0 -check -check noarg_temp_created -check nopoi
+ set(CMAKE_Fortran_LINK_FLAGS "")
+ 
+ if(NOT CMAKE_BUILD_TYPE MATCHES "^(Debug|Repro)$")
+-  if(AVX2)
++  if(DEFINED UFS_ISA_FLAG)
++    # Built in the UFS: use the instruction-set flag chosen in ufs-weather-model cmake/IntelLLVM.cmake
++    set(CMAKE_Fortran_FLAGS "${CMAKE_Fortran_FLAGS} ${UFS_ISA_FLAG}")
++  elseif(AVX2)
+     set(CMAKE_Fortran_FLAGS "${CMAKE_Fortran_FLAGS} -march=core-avx2")
+   elseif(SIMDMULTIARCH)
+     set(CMAKE_Fortran_FLAGS "${CMAKE_Fortran_FLAGS} -axSSE4.2,CORE-AVX2")
